@@ -1,0 +1,182 @@
+/* ===== Reset básico ===== */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* rolagem suave ao clicar no menu */
+    background: #07060D;
+
+}
+
+body {
+    margin: 0;
+    color: #EDEAF5;
+    font-family: 'Sora', sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle at 20px 30px, #EDEAF5 0, #EDEAF5 1px, rgba(237, 234, 245, 0.3) 2px, transparent 5px),
+        radial-gradient(circle at 20px 30px, #EDEAF5 0, #EDEAF5 1px, transparent 2px),
+        radial-gradient(circle at 90px 120px, #EDEAF5 0, #EDEAF5 1px, transparent 2px),
+        radial-gradient(circle at 160px 60px, #F5A25D 0, #F5A25D 1.5px, transparent 2.5px),
+        radial-gradient(circle at 210px 180px, #B4AEC8 0, #B4AEC8 1px, transparent 2px),
+        radial-gradient(circle at 50px 140px, #EDEAF5 0, #EDEAF5 1px, transparent 2px),
+        radial-gradient(circle at 130px 15px, #B4AEC8 0, #B4AEC8 1px, transparent 2px),
+        radial-gradient(circle at 240px 100px, #EDEAF5 0, #EDEAF5 1.5px, transparent 2.5px),
+        radial-gradient(circle at 300px 240px, #EDEAF5 0, #EDEAF5 1px, transparent 2px);
+    background-size: 250px 250px, 310px 310px, 370px 370px, 430px 430px,
+        190px 190px, 280px 280px, 340px 340px, 400px 400px;
+}
+
+
+
+/*-- CABEÇALHO --*/
+
+.barrinha {
+    display: flex;
+    justify-content: space-between;
+    /* logo na esquerda, menu na direita */
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    flex-wrap: wrap;
+    padding: 16px 74px;
+    border-bottom: 1px solid #272238;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.simbolo {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    /* não deixa o círculo amassar */
+    border-radius: 50%;
+    background: #000;
+    border: 2px solid #F5A25D;
+    box-shadow: 0 0 14px rgba(245, 162, 93, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-hollow {
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    color: #EDEAF5;
+}
+
+/* Menu */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    font-family: Inter;
+    justify-content: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #B4AEC8;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #F5A25D;
+}
+
+/* Botão "Começar": regra mais específica, para ganhar de "nav a" */
+nav a.botao {
+    background: #F5A25D;
+    color: #1A0F05;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+nav a.botao:hover {
+    color: #1A0F05;
+    /* mantém a letra escura no hover */
+    filter: brightness(1.1);
+    /* clareia um pouco */
+}
+
+/*-- CARD PRINCIPAL --*/
+.projeto {
+    max-width: 640px;
+    /* não deixa o card largo demais */
+    margin: 0 auto;
+    /* centraliza */
+    padding: 48px 24px;
+    /* respiro em volta */
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    /* um campo embaixo do outro */
+    gap: 20px;
+    /* espaço entre os campos */
+    background: #12101C;
+    border: 1px solid #2A2638;
+    border-radius: 16px;
+    /* cantos arredondados */
+    padding: 32px;
+    /* espaço por dentro */
+}
+
+.card label {
+    display: flex;
+    flex-direction: column;
+    /* texto em cima, campo embaixo */
+    gap: 8px;
+}
+
+.card input,
+.card textarea,
+.card select {
+    font: inherit;
+    /* usa a mesma fonte da página */
+    color: #EDEAF5;
+    background: #07060D;
+    border: 1px solid #6B6585;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.card select {
+  cursor: pointer;
+}
+
+.card button {
+  background: #F5A25D;
+  color: #1A0F05;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  border-color: #F5A25D;
+  cursor: pointer;
+}
+
+.card input::placeholder,
+.card textarea::placeholder {
+  color: #8F89A6;
+}

@@ -1,0 +1,306 @@
+/* ===== Reset básico ===== */
+* { box-sizing: border-box; }
+
+html { 
+  scroll-behavior: smooth; /* rolagem suave ao clicar no menu */
+  background: #07060D;
+
+}
+
+body {
+  margin: 0;
+  color: #EDEAF5;
+  font-family: 'Sora', sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(circle at 20px 30px, #EDEAF5 0, #EDEAF5 1px, rgba(237, 234, 245, 0.3) 2px, transparent 5px),
+    radial-gradient(circle at 20px 30px,    #EDEAF5 0, #EDEAF5 1px,   transparent 2px),
+    radial-gradient(circle at 90px 120px,   #EDEAF5 0, #EDEAF5 1px,   transparent 2px),
+    radial-gradient(circle at 160px 60px,   #F5A25D 0, #F5A25D 1.5px, transparent 2.5px),
+    radial-gradient(circle at 210px 180px,  #B4AEC8 0, #B4AEC8 1px,   transparent 2px),
+    radial-gradient(circle at 50px 140px,   #EDEAF5 0, #EDEAF5 1px,   transparent 2px),
+    radial-gradient(circle at 130px 15px,   #B4AEC8 0, #B4AEC8 1px,   transparent 2px),
+    radial-gradient(circle at 240px 100px,  #EDEAF5 0, #EDEAF5 1.5px, transparent 2.5px),
+    radial-gradient(circle at 300px 240px,  #EDEAF5 0, #EDEAF5 1px,   transparent 2px);
+  background-size: 250px 250px, 310px 310px, 370px 370px, 430px 430px,
+                   190px 190px, 280px 280px, 340px 340px, 400px 400px;
+}
+
+
+
+/*-- CABEÇALHO --*/
+
+.barrinha {
+  display: flex;
+  justify-content: space-between;   /* logo na esquerda, menu na direita */
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  flex-wrap: wrap;
+  padding: 16px 74px;
+  border-bottom: 1px solid #272238;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.simbolo {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;                   /* não deixa o círculo amassar */
+  border-radius: 50%;
+  background: #000;
+  border: 2px solid #F5A25D;
+  box-shadow: 0 0 14px rgba(245, 162, 93, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-hollow {
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: #EDEAF5;
+}
+
+/* Menu */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  flex-wrap: wrap;
+  font-family: Inter;
+  justify-content: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: #B4AEC8;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #F5A25D;
+}
+
+/* Botão "Começar": regra mais específica, para ganhar de "nav a" */
+nav a.botao {
+  background: #F5A25D;
+  color: #1A0F05;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+nav a.botao:hover {
+  color: #1A0F05;                   /* mantém a letra escura no hover */
+  filter: brightness(1.1);          /* clareia um pouco */
+}
+
+.abertura {
+  display: flex;
+  flex-direction: column;   /* um embaixo do outro */
+  align-items: center;      /* centro na horizontal */
+  justify-content: center;  /* centro na vertical */
+  min-height: 75vh;         /* altura: 75% da tela */
+  text-align: center;
+}
+
+/*-- CARDS --*/
+
+.conteudo {
+  max-width: 1000px;   /* mesma largura do desenho */
+  margin: 0 auto;      /* centraliza */
+  padding: 48px 24px;
+}
+
+.titulo {
+  display: flex;
+  justify-content: space-between;  /* título de um lado, botão do outro */
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: Space Grotesk;
+  font-size: 18px;
+  font-weight: 300;
+  padding-bottom: 14px;
+}
+
+.titulo h1 {
+  margin: 0;
+} 
+
+.grade-notas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.nota {
+  border: 1px solid #272238;
+  background: #12101C;
+  border-radius: 16px;
+  padding: 2px 28px;
+  padding-bottom: 18px;
+}
+
+.nota p {
+  color: #B4AEC4;
+  padding-bottom: 6px;
+  font-weight: 400;
+  font-size: 15px;
+}
+
+.nota h2 {
+  font-size: 18px;
+  padding-top: 6px;
+  font-weight: 500;
+}
+
+.botao-finalizar {
+  background: transparent;
+  border: 1px solid #F5A25D;
+  border-radius: 8px;
+  color: #F5A25D;
+  padding: 8px 28px;
+  cursor: pointer;
+}
+
+/*--JAVASCRIPT--*/
+
+.nota { position: relative; cursor: pointer; }
+
+.lixeira {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;   /* aumente até gostar */
+}
+
+.nota.aberta .lixeira { display: block; }
+
+.finalizar {
+  background: transparent;
+  border: 1px solid #F5A25D;
+  color: #F5A25D;
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.nota.aberta { border-color: #F5A25D; }
+
+.editar {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 56px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.nota.aberta .editar { display: block; }
+
+.editar svg, .lixeira svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #F5A25D;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.form-nota:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #12101C;
+  border: 1px solid #272238;
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+
+.form-nota label {
+  display: flex;
+  flex-direction: column;   /* nome em cima, campo embaixo */
+  gap: 8px;
+}
+
+.form-nota input,
+.form-nota textarea {
+  font: inherit;
+  color: #EDEAF5;
+  background: #07060D;
+  border: 1px solid #6B6585;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.form-nota .salvar {
+  background: #F5A25D;
+  color: #1A0F05;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fechar {
+  align-self: flex-end;
+  background: transparent;
+  border: none;
+  color: #B4AEC8;
+  cursor: pointer;
+}
+
+.grade-notas {
+  align-items: start;        /* cada card com a sua própria altura */
+}
+
+.nota p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;     /* mostra só 2 linhas, com "..." */
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;   /* palavra enorme também quebra */
+  line-height: 1.5;
+  min-height: 3em;           /* reserva 2 linhas, mesmo com uma palavra */
+  padding-bottom: 0;
+  margin-bottom: 20px;
+}
+
+.nota.aberta p {
+  display: block;            /* aberto: mostra o texto todo */
+}
+
+.vazio {
+  color: #F5A25D;
+  padding-top: 160px;
+  font-size: 28px;
+  text-align: center;
+}

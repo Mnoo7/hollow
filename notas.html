@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hollow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;520;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="notas.css">
+  <script src="notas.js" defer></script>
+</head>
+<body>
+      <!-- ===== CABEÇALHO ===== -->
+    <header>
+      <div class="barrinha">
+      <!-- Logo: ícone + palavra dentro de um só link -->
+        <a href="criar.html" class="logo">
+            <span class="simbolo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="#F5A25D" stroke-width="1.6" aria-hidden="true">
+                 <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(-20 12 12)"/>
+                </svg>
+            </span>
+          <span class="logo-hollow">hollow</span>
+        </a>
+
+        <!--MENU-->
+        <nav>
+         <a href="novo-projeto.html" class="botao">+ Criar projeto</a>
+         <a href="notas.html">Minhas notas</a>
+         <a href="pendentes.html">Projetos pendentes</a>
+         <a href="finalizados.html">Projetos finalizados</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="conteudo">
+      <div class="titulo">
+       <h1>Minhas notas</h1>
+        <button type="button" class="nova-nota">+ Nova nota</button>
+      </div>
+
+      <form class="form-nota" hidden>
+        <button type="button" class="fechar" aria-label="Cancelar">✕</button>
+       <label>Título <input type="text" name="titulo"></label>
+       <label>Anotação <textarea name="texto" rows="4"></textarea></label>
+       <button type="button" class="salvar">Salvar</button>
+      </form>
+
+      <section class="notas">
+        <p class="vazio">Você ainda não tem notas. Clique em “+ Nova nota” para começar.</p>
+        <div class="grade-notas"></div>  
+      </section>
+    </main>  
+</body>
+</html>

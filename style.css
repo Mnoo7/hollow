@@ -1,0 +1,526 @@
+/* ===== Reset básico ===== */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }   /* rolagem suave ao clicar no menu */
+
+body {
+  margin: 0;
+  color: #EDEAF5;
+  font-family: 'Sora', sans-serif;
+}
+
+/* ===== Container: alinha cabeçalho, card e rodapé ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== Cabeçalho ===== */
+.barra {
+  display: flex;
+  justify-content: space-between;   /* logo na esquerda, menu na direita */
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+/* Logo: ícone + palavra lado a lado */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.simbolo {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;                   /* não deixa o círculo amassar */
+  border-radius: 50%;
+  background: #000;
+  border: 2px solid #F5A25D;
+  box-shadow: 0 0 14px rgba(245, 162, 93, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-hollow {
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: #EDEAF5;
+}
+
+/* Menu */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #B4AEC8;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #F5A25D;
+}
+
+/* Botão "Começar": regra mais específica, para ganhar de "nav a" */
+nav a.botao {
+  background: #F5A25D;
+  color: #1A0F05;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+nav a.botao:hover {
+  color: #1A0F05;                   /* mantém a letra escura no hover */
+  filter: brightness(1.1);          /* clareia um pouco */
+}
+
+/* ===== Seção inicial ===== */
+
+
+.etiqueta {
+  margin: 0 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F5A25D;
+}
+
+.card-inicial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+  overflow: hidden;
+  background: rgba(7, 6, 13, 0.6);
+  border: 1px solid #272238;
+  border-radius: 28px;
+  padding: 48px;
+}
+
+.card-texto   { flex: 1 1 360px; }
+
+.card-texto h1 {
+  margin: 0 0 24px;
+  font-size: clamp(40px, 6vw, 64px);   /* mínimo 40px, ideal 6% da largura da tela, máximo 64px */
+  line-height: 1.05;                   /* aproxima as linhas */
+  letter-spacing: -0.02em;             /* aproxima as letras */
+  font-weight: 300;            
+}
+
+.card-texto .etiqueta {
+  margin: 0;
+  max-width: 300px;
+  font-size: 13px;
+  color: #F5A25D;
+  position: relative;
+  top: -16px;      /* valor negativo sobe; -4px é mais sutil, -10px é mais forte */
+}
+
+.card-texto .subfrase {
+  margin: 0 0 32px;
+  max-width: 480px;
+  font-size: 16px;
+  color: #B4AEC8;
+}
+
+.card-desenho {
+  flex: 1.3 1 460px;
+  display: flex;
+  justify-content: center;
+}
+
+.card-desenho svg {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+}
+
+.botoes {
+  margin-top: 32px;
+  display: flex;
+  gap: 16px;
+}
+.botao-principal {
+  background: #F5A25D;
+  color: #1A0F05;
+  padding: 16px 32px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.botao-principal:hover {
+  color: #1A0F05;
+  filter: brightness(1.1);
+}
+.botao-secundario {
+  background: none;
+  color: #EDEAF5;
+  padding: 16px 32px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 0.2px solid #272238;
+}
+.botao-secundario:hover {
+  color: #EDEAF5;
+  filter: brightness(1.1);
+}
+
+/* ===== Seção Recursos ===== */
+
+.etiqueta-recursos {    /* parte da palavra "Recursos" que fica acima do título */
+  margin: 0;
+  font-size: 16px;
+  color: #F5A25D;
+  padding-top: 96px;
+}
+
+.grade-recursos {   /* grade de cards -- Controla todo o contêiner de cards */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.recursos-frase h2 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.1;
+  padding-top: 16px;
+  padding-bottom: 0px;
+}
+
+.recurso-trilhas {          /* card 1 -- Trilhas de estudo */
+  background: #1B1530;
+  border: 1px solid #2F2650;
+  border-radius: 28px;
+  padding: 32px;
+  width: auto;
+}
+
+.recurso-trilhas p {
+  margin: 0;
+  font-size: 16px;
+  color: #B4AEC8;
+}
+
+.icone-trilhas {
+  width: 38px;
+  height: 38px;
+  border-radius: 20%;
+  background: #000;
+  box-shadow: 0 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #C4B0FA;
+}
+
+.recurso-projetos {         /* card 2 -- Projetos */
+  background: #10231A;
+  border: 1px solid #1E3D28;
+  border-radius: 28px;
+  padding: 32px;
+}
+
+.recurso-projetos p {
+  margin: 0;
+  font-size: 16px;
+  color: #B4AEC8;
+}
+
+.icone-projetos {
+  width: 38px;
+  height: 38px;
+  border-radius: 20%;
+  background: #000;
+  box-shadow: 0 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #A5E6C4;
+}
+
+.recurso-agenda {             /* card 3 -- Agenda */
+  background: #2A1A12;
+  border: 1px solid #4A2D1E;
+  border-radius: 28px;
+  padding: 32px;
+}
+
+.recurso-agenda p {
+  margin: 0;
+  font-size: 16px;
+  color: #B4AEC8;
+}
+
+.icone-agenda {
+  width: 38px;
+  height: 38px;
+  border-radius: 20%;
+  background: #000;
+  box-shadow: 0 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F5A25D;
+}
+
+/* ===== Seção Como funciona ===== */
+
+.etiqueta-como {
+  margin: 0;
+  font-size: 16px;
+  color: #F5A25D;
+  padding-top: 96px;
+}
+
+.frase-como h2 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.1;
+  padding-top: 16px;
+  padding-bottom: 0px;
+}
+
+.grade-como {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* igual à de Recursos */
+  gap: 24px;                               /* igual à de Recursos */
+  margin-top: 40px;
+}
+
+.como1, .como2, .como3 {
+  background: #12101C;
+  border: 1px solid #272238;
+  border-radius: 18px;
+  padding: 24px 28px;
+}
+
+.como1 h2, .como2 h2, .como3 h2 {
+  margin: 0 0 24px;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 300;
+  color: #F5A25D;
+}
+
+.como1 h3, .como2 h3, .como3 h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.como1 p, .como2 p, .como3 p {
+  margin: 0;
+  font-size: 16px;
+  color: #B4AEC8;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/*====== Seção Progresso ===== */
+
+/* estrutura: escrita UMA vez */
+
+.etiqueta-progresso {
+  margin: 0;
+  font-size: 16px;
+  color: #F5A25D;
+  padding-top: 96px;
+  padding-bottom: -8px;
+}
+
+.frase-progresso h2 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.1;
+  padding-top: 16px;
+  padding-bottom: 0px;
+}
+
+.frese-progresso h2 {
+  margin-top: 0;
+}
+
+.grade-progresso {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+  padding-top: -20px;
+}
+
+.progresso-titulo {
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.progresso-card {
+  background: #12101C;
+  border: 1px solid #272238; 
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.progresso-info {
+  margin: 10px 0 0;
+}
+
+.progresso-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  font-family: Inter;
+  font-weight: 700;
+}
+
+.progresso-info {
+  font-size: 14px;
+  color: #B4AEC8;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0px;
+}
+
+.progresso-corpo {
+  padding: 0 32px 32px;
+}
+
+.progresso-titulo {
+  display: flex;
+  justify-content: space-between;   /* título na esquerda, etiqueta na direita */
+  align-items: center;              /* alinha os dois na vertical */
+  gap: 8px;                         /* espaço mínimo se o título for longo */
+}
+
+.progresso-topo {
+  padding: 18px 22px;
+}
+
+
+.progresso-topo h4 {
+  font-weight: 400;
+  margin: 0;
+  font-size: 11px;  
+}
+
+.progresso-status {
+  font-size: 12px;
+  font-weight: 400;          /* normal. 500 = meio-termo, 600 = grosso */
+  text-transform: none;      /* desliga as maiúsculas */
+  letter-spacing: 0;         /* tira o espaço extra entre as letras */
+  padding: 4px 10px;
+  border-radius: 99px;     /* número alto = pontas totalmente redondas */
+}
+
+.progresso-roxo    .progresso-status { background-color: #2A2046; color: #D3C2FA; }
+.progresso-verde   .progresso-status { background-color: #14301F; color: #9ADBB5; }
+.progresso-laranja .progresso-status { background-color: #3A2216; color: #FFC29E; }
+
+.progresso-trilho {
+  background-color: #272238;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+.progresso-preenchido {
+  height: 6px;
+  border-radius: 4px;
+
+}
+
+/* cor: só o que muda, uma regra por card */
+.progresso-roxo .progresso-topo       { background-color: #1B1530; color: #C4B0FA; }
+.progresso-roxo .progresso-preenchido { background-color: #A78BFA; }
+
+.progresso-verde .progresso-topo       { background-color: #10231A; color: #8FDBAE; }
+.progresso-verde .progresso-preenchido { background-color: #5FC48A; }
+
+.progresso-laranja .progresso-topo       { background-color: #2A1A12; color: #FFBE93; }
+.progresso-laranja .progresso-preenchido { background-color: #F5A25D; }
+
+/*--- Seção Final --*/
+
+.chamada-card {
+  padding: 64px 40px;
+  border: 1px solid #272238; 
+  border-radius: 30px;
+  text-align: center;
+  max-width: 1200px;
+  background-color: #12101C;
+  background: radial-gradient(ellipse at 50% 120%, #5A2E1C 0%, #12101C 65%);
+  /* o resto da sua regra continua igual */
+}
+
+.chamada {
+  padding-top: 96px;
+}
+
+.chamada-card .botao-principal {
+  display: inline-block;
+}
+
+.chamada-card h2 {
+  margin: 0 auto 16px;
+  font-size: 42px;
+  line-height: 1.1;
+  max-width: 620px;
+  font-weight: 700;
+  font-family: Space Grotesk;
+}
+
+.chamada-card p {
+  margin: 0 auto 32px;
+  font-size: 18px;
+  color: #C9C3DC;
+  max-width: 480px;
+  font-weight: 300px;
+  font-family: Inter;
+  padding-top: 4px;
+}
+
+/* ===== Rodapé ===== */
+footer {
+  padding: 40px 0;
+  font-size: 14px;
+  color: #B4AEC8;
+}
+
+html {
+  background: #07060D;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(circle at 20px 30px, #EDEAF5 0, #EDEAF5 1px, rgba(237, 234, 245, 0.3) 2px, transparent 5px),
+    radial-gradient(circle at 20px 30px,    #EDEAF5 0, #EDEAF5 1px,   transparent 2px),
+    radial-gradient(circle at 90px 120px,   #EDEAF5 0, #EDEAF5 1px,   transparent 2px),
+    radial-gradient(circle at 160px 60px,   #F5A25D 0, #F5A25D 1.5px, transparent 2.5px),
+    radial-gradient(circle at 210px 180px,  #B4AEC8 0, #B4AEC8 1px,   transparent 2px),
+    radial-gradient(circle at 50px 140px,   #EDEAF5 0, #EDEAF5 1px,   transparent 2px),
+    radial-gradient(circle at 130px 15px,   #B4AEC8 0, #B4AEC8 1px,   transparent 2px),
+    radial-gradient(circle at 240px 100px,  #EDEAF5 0, #EDEAF5 1.5px, transparent 2.5px),
+    radial-gradient(circle at 300px 240px,  #EDEAF5 0, #EDEAF5 1px,   transparent 2px);
+  background-size: 250px 250px, 310px 310px, 370px 370px, 430px 430px,
+                   190px 190px, 280px 280px, 340px 340px, 400px 400px;
+}

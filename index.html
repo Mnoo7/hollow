@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hollow</title>
+
+  <!-- Fontes: sempre no head, antes do seu CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header>
+    <div class="container barra">
+
+      <!-- Logo: ícone + palavra dentro de um só link -->
+      <a href="#" class="logo">
+        <span class="simbolo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="#F5A25D" stroke-width="1.6" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(-20 12 12)"/>
+          </svg>
+        </span>
+        <span class="logo-hollow">hollow</span>
+      </a>
+
+      <!-- Menu -->
+      <nav>
+        <a href="#recursos">Recursos</a>
+        <a href="#como">Como funciona</a>
+        <a href="#progresso">Progresso</a>
+        <a href="#comecar" class="botao">Começar</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+  <!-- ===== SEÇÃO INICIAL ===== -->
+  <section class="inicio">
+    <div class="container">
+      <div class="card-inicial">
+
+        <!-- Coluna da esquerda: texto e botões -->
+        <div class="card-texto">
+          <p class="etiqueta">Learning &amp; project tracker</p>
+          <h1>Nada do que<br>você<br>aprende se<br>perde.</h1>
+          <p class="subfrase">Guarde anotações, organize trilhas de estudo e encontre tudo quando precisar.</p>
+
+          <div class="botoes">
+            <a href="#comecar" class="botao-principal">Criar meu espaço</a>
+            <a href="#como" class="botao-secundario">Ver como funciona</a>
+          </div> <!-- fecha .botoes -->
+        </div> <!-- fecha .card-texto -->
+
+        <!-- Coluna da direita: o buraco negro -->
+        <div class="card-desenho">
+          <svg viewBox="0 0 380 280" role="img" aria-label="Ilustração de um buraco negro com disco de luz">
+            <defs>
+              <radialGradient id="brilho" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#F5A25D" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#F5A25D" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="disco" x1="0" x2="1">
+                <stop offset="0" stop-color="#8B5CF6"/>
+                <stop offset=".5" stop-color="#FFC58A"/>
+                <stop offset="1" stop-color="#F5A25D"/>
+              </linearGradient>
+              <filter id="desfoque"><feGaussianBlur stdDeviation="5"/></filter>
+            </defs>
+
+            <!-- Brilho ao fundo -->
+            <circle cx="190" cy="140" r="130" fill="url(#brilho)"/>
+
+            <!-- Disco de luz desfocado -->
+            <ellipse cx="190" cy="140" rx="150" ry="30" transform="rotate(-12 190 140)"
+                     fill="none" stroke="url(#disco)" stroke-width="14" opacity=".55" filter="url(#desfoque)"/>
+
+            <!-- Anel fino -->
+            <circle cx="190" cy="140" r="62" fill="none" stroke="#FFC58A" stroke-width="2" opacity=".6"/>
+
+            <!-- O buraco negro -->
+            <circle cx="190" cy="140" r="52" fill="#000" stroke="#FFD9AE" stroke-width="2"/>
+
+            <!-- Arco de luz na frente -->
+            <path d="M40 175 A150 30 -12 0 0 340 105" fill="none"
+                  stroke="url(#disco)" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div> <!-- fecha .card-desenho -->
+
+      </div> <!-- fecha .card-inicial -->
+    </div> <!-- fecha .container -->
+  </section>
+
+</main>
+
+  <!-- ===== SEÇÃO DE RECURSOS ===== -->
+  <section class="recursos" id="recursos">
+    <div class="container">
+      <p class="etiqueta-recursos">RECURSOS</p>
+        <div class="recursos-frase">
+         <h2>Tudo o que você precisa para<br>estudar e construir.</h2>
+        </div>
+      <div class="grade-recursos">
+      <article class="recurso-trilhas">
+  <div class="icone-trilhas">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>
+    </svg>
+  </div>
+  <h3>Trilhas de estudo</h3>
+  <p>Organize suas aulas em trilhas e<br>veja quantas você já<br>concluiu, com progresso<br>sempre visível.</p>
+</article>
+
+      <article class="recurso-projetos">
+      <div class="icone-projetos">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+      </div>
+      <h3>Projetos práticos</h3>
+      <p>Coloque o que aprendeu em<br>prática. Cada projeto tem<br>tarefas, status e uma barra<br>de avanço.</p>
+    </article>
+
+      <article class="recurso-agenda">
+      <div class="icone-agenda">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="4" y="5" width="16" height="15" rx="2"/>
+        <path d="M4 10h16M9 3v4M15 3v4"/>
+        </svg>
+      </div>
+        <h3>Agenda e meta semanal</h3>
+        <p>Defina quantas sessões<br>quer estudar por semana e<br>acompanhe prazos e aulas<br>em um só calendário.</p>
+      </article>
+    </div>
+  </div>
+  </section>
+
+  <!-- ===== SEÇÃO COMO FUNCIONA ===== -->
+  <section class="como" id="como">
+    <div class="container">
+      <p class="etiqueta-como">COMO FUNCIONA</p>
+        <div class="frase-como">
+          <h2>Três passos para sair do lugar.</h2>
+        </div>
+
+       <div class="grade-como">
+       <article class="como1">
+          <h2>01</h2>
+          <h3>Escolha uma trilha</h3>
+          <p>Comece por um tema, como<br>fundamentos de UX e divida em aulas.</p>
+        </article>
+
+        <article class="como2">
+          <h2>02</h2>
+          <h3>Crie um projeto</h3>
+          <p>Transforme o que estudou em algo<br>real, com tarefas e prazos.</p>
+        </article>
+
+        <article class="como3">
+          <h2>03</h2>
+          <h3>Acompanhe sua evolução</h3>
+          <p>Veja a meta da semana e o progresso de<br>cada trilha e projeto.</p>
+        </article> 
+       </div> <!-- fecha .grade-como -->    
+    </div>
+  </section>  
+
+  <!-- ===== SEÇÃO DE PROGRESSO ===== -->
+
+  <!-- card 1 -->
+  <section class="progresso" id="progresso">
+    <div class="container">
+      <p class="etiqueta-progresso">PROGRESSO</p>
+        <div class="frase-progresso">
+         <h2>Seus projetos sem se perder no<br>vazio.</h2>
+        </div>
+       <div class="grade-progresso">
+
+        <article class="progresso-card progresso-roxo">       <!-- caixa de fora: o card todo -->
+
+          <div class="progresso-topo">                        <!-- pedaço 1 -->
+           <h4>PROJETO 01 · DESIGN DE MARCA</h4>
+          </div>
+
+          <div class="progresso-corpo">                       <!-- caixa que agrupa o resto -->
+
+            <div class="progresso-titulo">                    <!-- pedaço 2 -->
+             <h3>Identidade Aurora</h3>
+             <span class="progresso-status">Em andamento</span>
+            </div>
+
+            <p class="progresso-info">                         <!-- pedaço 3 -->
+             <span>8 de 12 tarefas</span>
+             <strong>67%</strong>
+            </p>
+
+            <div class="progresso-trilho">                                   <!-- pedaço 4: barra vazia -->
+             <div class="progresso-preenchido" style="width: 67%"></div>     <!-- a parte colorida, dentro dela -->
+            </div>
+          </div>          
+        </article>      
+
+     <!-- card 2 -->
+    <article class="progresso-card progresso-verde">                        <!-- caixa de fora: o card todo -->
+
+        <div class="progresso-topo">                                        <!-- pedaço 1 -->
+         <h4>PROJETO 02 · PRODUTO DIGITAL</h4>
+        </div>
+
+      <div class="progresso-corpo">                                         <!-- caixa que agrupa o resto -->
+
+        <div class="progresso-titulo">                                      <!-- pedaço 2 -->
+         <h3>Portal horizonte</h3>
+         <span class="progresso-status">Em revisão</span>
+        </div>
+
+        <p class="progresso-info">                                          <!-- pedaço 3 -->
+         <span>5 de 10 tarefas</span>
+         <strong>50%</strong>
+        </p>
+
+        <div class="progresso-trilho">                                      <!-- pedaço 4: barra vazia -->
+         <div class="progresso-preenchido" style="width: 50%"></div>        <!-- a parte colorida, dentro dela -->
+        </div>
+      </div>
+    </article>   
+
+    <!-- card 3 -->
+      <article class="progresso-card progresso-laranja">                    <!-- caixa de fora: o card todo -->
+      
+          <div class="progresso-topo">                                      <!-- pedaço 1 -->
+           <h4>PROJETO 03 · MARKETING</h4> 
+          </div>
+  
+        <div class="progresso-corpo">                                       <!-- caixa que agrupa o resto -->
+
+          <div class="progresso-titulo">                                    <!-- pedaço 2 -->
+           <h3>Campanha raiz</h3>
+           <span class="progresso-status">Planejado</span>
+          </div>
+
+          <p class="progresso-info">                                        <!-- pedaço 3 -->
+           <span>3 de 8 tarefas</span>
+           <strong>38%</strong>
+          </p>
+
+            <div class="progresso-trilho">                                    <!-- pedaço 4: barra vazia -->
+             <div class="progresso-preenchido" style="width: 38%"></div>
+            </div>     <!-- a parte colorida, dentro dela -->
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+      <!-- ===== CHAMADA FINAL ===== -->
+      <section class="chamada" id="comecar">
+        <div class="container">
+          <div class="chamada-card">
+            <div class="frase-final">
+             <h2>Comece sua primeira trilha<br>hoje.</h2>
+            </div>
+            <p>Crie seu espaço de estudo e projetos em poucos<br>minutos.</p>
+            <a href="criar.html" class="botao-principal">Criar meu espaço</a>
+          </div>
+        </div>
+      </section>
+  
+ <!-- ===== RODAPÉ ===== -->
+  <footer>
+    <div class="container">
+      <p>© 2026 hollow. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
